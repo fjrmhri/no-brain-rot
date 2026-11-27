@@ -31,6 +31,25 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.AktivitasPin"
+            android:exported="false"
+            android:label="@string/judul_pin"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity
+            android:name=".ui.AktivitasPengaturan"
+            android:exported="false"
+            android:label="@string/judul_pengaturan" />
+        <activity
+            android:name=".ui.AktivitasPilihApp"
+            android:exported="false"
+            android:label="@string/judul_pilih_app"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".ui.AktivitasJadwal"
+            android:exported="false"
+            android:label="@string/judul_jadwal" />
+
         <service
             android:name=".layanan.LayananPenjaga"
             android:exported="true"

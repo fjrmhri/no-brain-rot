@@ -2,5 +2,10 @@
 <resources>
     <style name="Tema.NoBrainRot" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:colorAccent">@color/aksen</item>
+        <item name="android:textViewStyle">@style/Teks.NoBrainRot</item>
+    </style>
+
+    <style name="Teks.NoBrainRot" parent="@android:style/Widget.DeviceDefault.TextView">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 </resources>
