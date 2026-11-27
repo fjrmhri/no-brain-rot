@@ -67,7 +67,7 @@ class LayananPenjaga : AccessibilityService(), SharedPreferences.OnSharedPrefere
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val paket = event.packageName?.toString()
-        if (paket.isNullOrEmpty() || diabaikan(paket)) {
+        if (paket.isNullOrEmpty() || diabaikan(paket, event.className?.toString())) {
             Catat.d { "abaikan $paket (${event.className})" }
             return
         }
@@ -269,7 +269,7 @@ class LayananPenjaga : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val t = sekarang()
         if (a.ikutJadwal && penilai.sedangAktif(t)) {
             Catat.d { "jadwal mulai saat $paket di depan" }
-            blokir(paket, Aksi.Blokir(AlasanBlokir.JADWAL, penilai.akhirBlokir(t)), hitungTolak = true)
+            blokir(paket, Aksi.Blokir(AlasanBlokir.JADWAL, penilai.akhirBlokir(t)), hitungTolak = false)
         } else {
             pasangBatasJadwal(paket)
         }
@@ -308,11 +308,15 @@ class LayananPenjaga : AccessibilityService(), SharedPreferences.OnSharedPrefere
         penyimpanan.pangkasStatistik(hari)
     }
 
-    private fun diabaikan(paket: String): Boolean {
+    private fun diabaikan(paket: String, kelas: String?): Boolean {
         if (paket == PAKET_SYSTEMUI) return true
         if (paket in paketKeyboard) return true
         if (paket in PAKET_SISTEM_DIABAIKAN) return true
-        if (paket == packageName && overlay.sedangTampil) return true
+        if (paket == packageName) {
+            if (overlay.sedangTampil) return true
+            // Event jendela overlay bisa tiba setelah overlay ditutup; hanya aktivitas app ini yang dihitung.
+            if (kelas == null || !kelas.startsWith("$packageName.")) return true
+        }
         return false
     }
 
