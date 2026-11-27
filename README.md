@@ -45,7 +45,7 @@ Tanpa adb: salin APK ke HP lalu instal. Setelah itu buka aplikasi dan ikuti kart
 1. Jaga debugging nirkabel aktif bila ingin memperbarui lewat adb.
 2. Setujui dialog instal di HP bila vivo memintanya.
 3. Buka No Brain Rot, buat PIN sendiri, pilih aplikasi target, atur jadwal.
-4. Izinkan Autostart / aktivitas latar belakang untuk No Brain Rot di pengaturan vivo. Halaman Autostart Funtouch OS 13 tidak bisa dibuka langsung oleh aplikasi; tombol "Buka pengaturan Autostart" membuka Info aplikasi. Cari menu Autostart lewat Pengaturan HP (kolom cari: "Autostart"), atau Baterai > Konsumsi daya latar belakang tinggi.
+4. Izinkan mulai otomatis: Pengaturan > Aplikasi > Akses aplikasi khusus > **Mulai otomatis** > No Brain Rot > Izinkan. Di layar Akses aplikasi khusus yang sama, cek juga **Pengelolaan konsumsi daya di latar belakang**. Tombol "Buka pengaturan Autostart" di aplikasi hanya membuka Info aplikasi karena halaman ini tidak bisa dibuka aplikasi lain.
 5. Opsional: kunci No Brain Rot di Recent apps.
 6. Jika aksesibilitas tidak bisa diaktifkan karena "pengaturan terbatas": Info aplikasi > menu titik tiga > Izinkan pengaturan terbatas.
 

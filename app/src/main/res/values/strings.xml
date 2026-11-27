@@ -31,7 +31,7 @@
     <string name="tombol_izin_notifikasi">Izinkan notifikasi</string>
     <string name="tombol_abaikan_baterai">Abaikan optimasi baterai</string>
     <string name="tombol_autostart">Buka pengaturan Autostart</string>
-    <string name="petunjuk_autostart">Izinkan Autostart / aktivitas latar belakang untuk No Brain Rot agar penjaga tidak dimatikan sistem.</string>
+    <string name="petunjuk_autostart">Izinkan mulai otomatis: Pengaturan &gt; Aplikasi &gt; Akses aplikasi khusus &gt; Mulai otomatis &gt; No Brain Rot.</string>
     <string name="judul_hari_ini">Hari ini</string>
     <string name="judul_tujuh_hari">Tujuh hari terakhir (jumlah buka)</string>
     <string name="belum_ada_target">Belum ada aplikasi yang dipilih.</string>
