@@ -1,0 +1,14 @@
+CLAUDE.md
+PROMPT_MASTER.md
+PROGRES.md
+.claude/
+.uji/
+local.properties
+build/
+.gradle/
+.idea/
+*.iml
+*.apk
+*.keystore
+*.jks
+.kotlin/
