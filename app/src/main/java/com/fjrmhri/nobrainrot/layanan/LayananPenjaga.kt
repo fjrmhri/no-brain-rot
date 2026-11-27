@@ -312,6 +312,8 @@ class LayananPenjaga : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (paket == PAKET_SYSTEMUI) return true
         if (paket in paketKeyboard) return true
         if (paket in PAKET_SISTEM_DIABAIKAN) return true
+        // Tombol power memancarkan event "android" berkelas View sebelum layar mati; lembar share tetap dihitung.
+        if (paket == "android" && kelas == "android.view.View") return true
         if (paket == packageName) {
             if (overlay.sedangTampil) return true
             // Event jendela overlay bisa tiba setelah overlay ditutup; hanya aktivitas app ini yang dihitung.
