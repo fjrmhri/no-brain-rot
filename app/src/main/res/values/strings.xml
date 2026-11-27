@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nama_app">No Brain Rot</string>
+    <string name="deskripsi_penjaga">Mendeteksi aplikasi yang sedang dibuka agar No Brain Rot bisa menampilkan jeda, membatasi sesi, dan memblokir aplikasi sesuai jadwal. Isi layar tidak dibaca.</string>
 </resources>
