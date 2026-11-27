@@ -18,7 +18,7 @@ class PenerimaUji : BroadcastReceiver() {
                 s.simpanAturan(AturanApp(paket, intent.getIntExtra("sesi", 0) == 1, intent.getIntExtra("jadwal", 0) == 1))
             }
             "ATUR_JADWAL" -> {
-                val rentang = Kodek.rentangDariJamTeks(intent.getStringExtra("rentang") ?: "")
+                val rentang = runCatching { Kodek.rentangDariJamTeks(intent.getStringExtra("rentang") ?: "") }.getOrDefault(emptyList())
                 s.simpanJadwal(JadwalBlokir(rentang, Kodek.hariDariTeks(intent.getStringExtra("hari") ?: "1234567")))
             }
             "ATUR_PIN" -> s.simpanPin(PengolahPin.buat(intent.getStringExtra("pin") ?: return))

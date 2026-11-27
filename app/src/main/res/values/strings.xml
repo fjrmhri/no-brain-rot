@@ -2,4 +2,20 @@
 <resources>
     <string name="nama_app">No Brain Rot</string>
     <string name="deskripsi_penjaga">Mendeteksi aplikasi yang sedang dibuka agar No Brain Rot bisa menampilkan jeda, membatasi sesi, dan memblokir aplikasi sesuai jadwal. Isi layar tidak dibaca.</string>
+    <string name="jeda_judul">Mau ngapain di %1$s?</string>
+    <string name="jeda_dibuka">Dibuka hari ini: %1$d kali</string>
+    <string name="tombol_lanjut">Lanjut</string>
+    <string name="tombol_tidak_jadi">Tidak jadi</string>
+    <string name="durasi_judul">Berapa lama di %1$s?</string>
+    <string name="durasi_menit">%1$d menit</string>
+    <string name="durasi_catatan">Setelah habis, %1$s terkunci 1 jam.</string>
+    <string name="pesan_diblokir">%1$s diblokir</string>
+    <string name="pesan_jadwal_sampai">Jadwal blokir sampai %1$s</string>
+    <string name="pesan_terkunci_sampai">Terkunci sampai %1$s</string>
+    <string name="pesan_waktu_habis">Waktu %1$s habis.</string>
+    <string name="pesan_terkunci_sampai_titik">Terkunci sampai %1$s.</string>
+    <string name="tombol_ok">OK</string>
+    <string name="kanal_penjaga">Status penjaga</string>
+    <string name="notif_mati_judul">No Brain Rot tidak aktif</string>
+    <string name="notif_mati_isi">Ketuk untuk mengaktifkan kembali</string>
 </resources>
