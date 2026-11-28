@@ -11,7 +11,6 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.view.animation.LinearInterpolator
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.fjrmhri.nobrainrot.Catat
@@ -44,7 +43,6 @@ class PengelolaOverlay(private val layanan: AccessibilityService) {
         v.findViewById<View>(R.id.tombol_tidak_jadi).setOnClickListener { batal() }
         val progres = v.findViewById<View>(R.id.garis_progres)
         progres.pivotX = 0f
-        progres.animate().scaleX(1f).setDuration(jedaMs).setInterpolator(LinearInterpolator()).start()
         val selesaiPada = SystemClock.uptimeMillis() + jedaMs
         val detak = object : Runnable {
             override fun run() {
@@ -52,12 +50,14 @@ class PengelolaOverlay(private val layanan: AccessibilityService) {
                 val sisa = selesaiPada - SystemClock.uptimeMillis()
                 if (sisa <= 0L) {
                     hitung.text = "0"
+                    progres.scaleX = 1f
                     tombolLanjut.isEnabled = true
-                    tombolLanjut.animate().alpha(1f).setDuration(200L).start()
+                    tombolLanjut.alpha = 1f
                     Catat.d { "jeda selesai, Lanjut aktif" }
                 } else {
                     hitung.text = ((sisa + 999L) / 1000L).toString()
-                    handler.postDelayed(this, minOf(sisa, (sisa - 1L) % 1000L + 1L))
+                    progres.scaleX = 1f - sisa.toFloat() / jedaMs
+                    handler.postDelayed(this, minOf(sisa, DETAK_PROGRES_MS))
                 }
             }
         }
@@ -135,5 +135,6 @@ class PengelolaOverlay(private val layanan: AccessibilityService) {
 
     private companion object {
         const val LAMA_PESAN_MS = 4_000L
+        const val DETAK_PROGRES_MS = 50L
     }
 }
