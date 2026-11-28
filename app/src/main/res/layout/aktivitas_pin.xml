@@ -1,52 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
 
         <TextView
             android:id="@+id/teks_judul"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
             android:textSize="22sp" />
 
-        <EditText
-            android:id="@+id/masukan_pin"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:id="@+id/wadah_titik"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:imeOptions="actionDone"
-            android:importantForAutofill="no"
-            android:inputType="numberPassword"
-            android:maxLength="6"
-            android:textSize="24sp" />
+            android:layout_marginTop="28dp"
+            android:orientation="horizontal" />
 
         <TextView
             android:id="@+id/teks_galat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="28dp"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:minHeight="20dp"
             android:textColor="@color/aksen"
-            android:textSize="15sp" />
-
-        <Button
-            android:id="@+id/tombol_ok"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/tombol_ok" />
-
-        <TextView
-            android:id="@+id/teks_lupa"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/pin_lupa"
             android:textSize="14sp" />
     </LinearLayout>
-</ScrollView>
+
+    <LinearLayout
+        android:id="@+id/wadah_kunci"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp" />
+
+    <TextView
+        android:id="@+id/teks_lupa"
+        style="@style/Teks.Redup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="28dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.2"
+        android:text="@string/pin_lupa"
+        android:textSize="12sp" />
+</LinearLayout>

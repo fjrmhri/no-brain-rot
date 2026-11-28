@@ -34,8 +34,7 @@
         <activity
             android:name=".ui.AktivitasPin"
             android:exported="false"
-            android:label="@string/judul_pin"
-            android:windowSoftInputMode="stateVisible|adjustResize" />
+            android:label="@string/judul_pin" />
         <activity
             android:name=".ui.AktivitasPengaturan"
             android:exported="false"

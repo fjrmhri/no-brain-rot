@@ -2,16 +2,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/garis_bawah"
     android:descendantFocusability="blocksDescendants"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingTop="6dp"
-    android:paddingBottom="6dp">
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
 
     <ImageView
         android:id="@+id/gambar_ikon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:importantForAccessibility="no" />
 
     <LinearLayout
@@ -26,33 +27,47 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:maxLines="2"
-            android:textSize="16sp" />
+            android:maxLines="2" />
 
         <TextView
             android:id="@+id/teks_paket"
+            style="@style/Teks.Mono"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="middle"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
             android:singleLine="true"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+    <FrameLayout
+        android:layout_width="52dp"
+        android:layout_height="wrap_content">
 
         <CheckBox
             android:id="@+id/centang_sesi"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/centang_batas_sesi" />
+            android:layout_gravity="center"
+            android:background="@null"
+            android:button="@drawable/sakelar"
+            android:contentDescription="@string/centang_batas_sesi"
+            android:minHeight="40dp" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="52dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp">
 
         <CheckBox
             android:id="@+id/centang_jadwal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/centang_jadwal" />
-    </LinearLayout>
+            android:layout_gravity="center"
+            android:background="@null"
+            android:button="@drawable/sakelar"
+            android:contentDescription="@string/centang_jadwal"
+            android:minHeight="40dp" />
+    </FrameLayout>
 </LinearLayout>

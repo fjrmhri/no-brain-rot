@@ -1,11 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Tema.NoBrainRot" parent="@android:style/Theme.DeviceDefault.DayNight">
-        <item name="android:colorAccent">@color/aksen</item>
-        <item name="android:textViewStyle">@style/Teks.NoBrainRot</item>
+    <style name="Tema.NoBrainRot" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:statusBarColor">@color/latar</item>
+        <item name="android:navigationBarColor">@color/latar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/teks</item>
+        <item name="android:textColorHighlight">@color/garis</item>
+        <item name="android:textViewStyle">@style/Teks</item>
+        <item name="android:editTextStyle">@style/Masukan</item>
     </style>
 
-    <style name="Teks.NoBrainRot" parent="@android:style/Widget.DeviceDefault.TextView">
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    <style name="Teks" parent="@android:style/Widget.DeviceDefault.Light.TextView">
+        <item name="android:textColor">@color/teks</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Masukan" parent="@android:style/Widget.DeviceDefault.Light.EditText">
+        <item name="android:background">@drawable/garis_bawah_tegas</item>
+        <item name="android:textColor">@color/teks</item>
+        <item name="android:textColorHint">@color/teks_redup</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+    <!-- Label kecil berhuruf kapital, monospace -->
+    <style name="Teks.Label">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/teks_redup</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Teks.Judul">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="Teks.Redup">
+        <item name="android:textColor">@color/teks_redup</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Teks.Mono">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/teks_redup</item>
+    </style>
+
+    <style name="Teks.Kembali">
+        <item name="android:textSize">20sp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:text">@string/panah_kembali</item>
+        <item name="android:contentDescription">@string/kembali</item>
+    </style>
+
+    <!-- Baris menu: teks di kiri, panah di kanan, garis bawah -->
+    <style name="Teks.Baris">
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:background">@drawable/baris</item>
+        <item name="android:drawableEnd">@drawable/panah</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="Teks.Overlay">
+        <item name="android:textColor">@color/teks_overlay</item>
+    </style>
+
+    <style name="Teks.Overlay.Judul">
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+    </style>
+
+    <style name="Teks.Overlay.TombolPil">
+        <item name="android:textColor">@color/latar_overlay</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:background">@drawable/tombol_pil_overlay</item>
+    </style>
+
+    <style name="Teks.Overlay.TombolTeks">
+        <item name="android:textColor">@color/teks_overlay_redup</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
     </style>
 </resources>

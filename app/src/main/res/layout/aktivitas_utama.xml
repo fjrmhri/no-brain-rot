@@ -1,129 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <TextView
-            android:id="@+id/teks_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
-            android:id="@+id/grup_persiapan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="36dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
 
             <TextView
-                android:layout_width="match_parent"
+                style="@style/Teks.Label"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/judul_persiapan"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:text="@string/label_nama_app"
+                android:textSize="12sp" />
 
             <LinearLayout
-                android:id="@+id/grup_aksesibilitas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/tombol_aksesibilitas"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/tombol_aktifkan_aksesibilitas" />
+                <View
+                    android:id="@+id/titik_status"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/titik" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:id="@+id/teks_status"
+                    style="@style/Teks.Judul"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/petunjuk_pengaturan_terbatas"
-                    android:textSize="14sp" />
-
-                <Button
-                    android:id="@+id/tombol_info_aplikasi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/tombol_info_aplikasi" />
+                    android:layout_marginStart="10dp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/tombol_notifikasi"
+            <LinearLayout
+                android:id="@+id/grup_persiapan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/tombol_izin_notifikasi" />
+                android:layout_marginTop="28dp"
+                android:background="@drawable/garis_atas"
+                android:orientation="vertical">
 
-            <Button
-                android:id="@+id/tombol_baterai"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/tombol_abaikan_baterai" />
+                <TextView
+                    style="@style/Teks.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="6dp"
+                    android:text="@string/judul_persiapan" />
 
-            <Button
-                android:id="@+id/tombol_autostart"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/tombol_autostart" />
+                <LinearLayout
+                    android:id="@+id/grup_aksesibilitas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tombol_aksesibilitas"
+                        style="@style/Teks.Baris"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tombol_aktifkan_aksesibilitas" />
+
+                    <TextView
+                        android:id="@+id/tombol_info_aplikasi"
+                        style="@style/Teks.Baris"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tombol_info_aplikasi" />
+
+                    <TextView
+                        style="@style/Teks.Redup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:text="@string/petunjuk_pengaturan_terbatas"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tombol_notifikasi"
+                    style="@style/Teks.Baris"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tombol_izin_notifikasi" />
+
+                <TextView
+                    android:id="@+id/tombol_baterai"
+                    style="@style/Teks.Baris"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tombol_abaikan_baterai" />
+
+                <TextView
+                    android:id="@+id/tombol_autostart"
+                    style="@style/Teks.Baris"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tombol_autostart" />
+
+                <TextView
+                    style="@style/Teks.Redup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/petunjuk_autostart"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
+                style="@style/Teks.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/judul_hari_ini" />
+
+            <LinearLayout
+                android:id="@+id/wadah_hari_ini"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/petunjuk_autostart"
-                android:textSize="14sp" />
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/grup_tujuh_hari"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Teks.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/judul_tujuh_hari" />
+
+                <LinearLayout
+                    android:id="@+id/wadah_tujuh_hari"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
         </LinearLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/garis_atas">
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/judul_hari_ini"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:id="@+id/wadah_hari_ini"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-        <LinearLayout
-            android:id="@+id/grup_tujuh_hari"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/judul_tujuh_hari"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/teks_tujuh_hari"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textSize="15sp" />
-        </LinearLayout>
-
-        <Button
             android:id="@+id/tombol_pin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" />
-    </LinearLayout>
-</ScrollView>
+            android:background="?android:attr/selectableItemBackground"
+            android:drawableEnd="@drawable/panah"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp" />
+    </FrameLayout>
+</LinearLayout>

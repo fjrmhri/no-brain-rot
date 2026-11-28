@@ -4,48 +4,84 @@
     android:layout_height="match_parent"
     android:background="@color/latar_overlay"
     android:clickable="true"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="32dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/teks_judul"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="@color/teks_overlay"
-        android:textSize="26sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp">
 
-    <TextView
-        android:id="@+id/teks_dibuka"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="center"
-        android:textColor="@color/teks_overlay_redup"
-        android:textSize="15sp" />
+        <TextView
+            android:id="@+id/teks_judul"
+            style="@style/Teks.Overlay.Judul"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/teks_dibuka"
+            style="@style/Teks.Mono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/teks_overlay_redup"
+            android:textSize="14sp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/teks_hitung"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:gravity="center"
+        android:layout_marginStart="28dp"
+        android:accessibilityLiveRegion="polite"
+        android:fontFamily="monospace"
+        android:includeFontPadding="false"
         android:textColor="@color/aksen"
-        android:textSize="56sp" />
+        android:textSize="96sp" />
 
-    <Button
-        android:id="@+id/tombol_lanjut"
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="32dp"
+        android:background="@color/garis_overlay">
+
+        <View
+            android:id="@+id/garis_progres"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/teks_overlay"
+            android:scaleX="0" />
+    </FrameLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:enabled="false"
-        android:text="@string/tombol_lanjut" />
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="36dp">
 
-    <Button
-        android:id="@+id/tombol_tidak_jadi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/tombol_tidak_jadi" />
+        <TextView
+            android:id="@+id/tombol_lanjut"
+            style="@style/Teks.Overlay.TombolPil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.25"
+            android:enabled="false"
+            android:text="@string/tombol_lanjut" />
+
+        <TextView
+            android:id="@+id/tombol_tidak_jadi"
+            style="@style/Teks.Overlay.TombolTeks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/tombol_tidak_jadi" />
+    </LinearLayout>
 </LinearLayout>

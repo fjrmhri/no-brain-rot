@@ -7,30 +7,42 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
 
-        <Button
-            android:id="@+id/tombol_pilih_app"
+        <TextView
+            android:id="@+id/tombol_kembali"
+            style="@style/Teks.Kembali"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/Teks.Judul"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/judul_pengaturan" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="start|center_vertical"
-            android:textAllCaps="false" />
+            android:layout_marginTop="28dp"
+            android:background="@drawable/garis_atas"
+            android:orientation="vertical">
 
-        <Button
-            android:id="@+id/tombol_jadwal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="start|center_vertical"
-            android:textAllCaps="false" />
+            <include
+                android:id="@+id/menu_pilih_app"
+                layout="@layout/baris_menu" />
 
-        <Button
-            android:id="@+id/tombol_ubah_pin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="start|center_vertical"
-            android:text="@string/menu_ubah_pin"
-            android:textAllCaps="false" />
+            <include
+                android:id="@+id/menu_jadwal"
+                layout="@layout/baris_menu" />
+
+            <include
+                android:id="@+id/menu_ubah_pin"
+                layout="@layout/baris_menu" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

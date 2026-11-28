@@ -21,6 +21,7 @@ class AktivitasPilihApp : AktivitasTerlindungi() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.aktivitas_pilih_app)
         penyimpanan = Penyimpanan(this)
+        findViewById<android.view.View>(R.id.tombol_kembali).setOnClickListener { finish() }
         adapter = AdapterApp { penyimpanan.simpanAturan(it) }
         val daftar = findViewById<ListView>(R.id.daftar_app)
         daftar.adapter = adapter

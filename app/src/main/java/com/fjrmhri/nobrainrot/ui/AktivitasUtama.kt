@@ -6,12 +6,13 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.LayoutInflater
 import android.view.View
-import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.fjrmhri.nobrainrot.BuildConfig
@@ -24,6 +25,7 @@ import com.fjrmhri.nobrainrot.logika.KonfigurasiWaktu
 import com.fjrmhri.nobrainrot.logika.MesinSesi
 import com.fjrmhri.nobrainrot.logika.PenilaiJadwal
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 class AktivitasUtama : Activity() {
@@ -34,16 +36,16 @@ class AktivitasUtama : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.aktivitas_utama)
         penyimpanan = Penyimpanan(this)
-        findViewById<Button>(R.id.tombol_aksesibilitas).setOnClickListener { buka(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-        findViewById<Button>(R.id.tombol_info_aplikasi).setOnClickListener { bukaInfoAplikasi() }
-        findViewById<Button>(R.id.tombol_notifikasi).setOnClickListener {
+        findViewById<View>(R.id.tombol_aksesibilitas).setOnClickListener { buka(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        findViewById<View>(R.id.tombol_info_aplikasi).setOnClickListener { bukaInfoAplikasi() }
+        findViewById<View>(R.id.tombol_notifikasi).setOnClickListener {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         }
-        findViewById<Button>(R.id.tombol_baterai).setOnClickListener {
+        findViewById<View>(R.id.tombol_baterai).setOnClickListener {
             buka(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
         }
-        findViewById<Button>(R.id.tombol_autostart).setOnClickListener { bukaAutostart() }
-        findViewById<Button>(R.id.tombol_pin).setOnClickListener {
+        findViewById<View>(R.id.tombol_autostart).setOnClickListener { bukaAutostart() }
+        findViewById<View>(R.id.tombol_pin).setOnClickListener {
             val mode = if (penyimpanan.pin() == null) AktivitasPin.MODE_BUAT else AktivitasPin.MODE_VERIFIKASI
             startActivity(Intent(this, AktivitasPin::class.java).putExtra(AktivitasPin.EKSTRA_MODE, mode))
         }
@@ -61,9 +63,10 @@ class AktivitasUtama : Activity() {
 
     private fun perbarui() {
         val aktif = penjagaAktif()
-        val status = findViewById<TextView>(R.id.teks_status)
-        status.setText(if (aktif) R.string.status_penjaga_aktif else R.string.status_penjaga_nonaktif)
-        status.setTextColor(getColor(if (aktif) R.color.status_aktif else R.color.aksen))
+        findViewById<TextView>(R.id.teks_status)
+            .setText(if (aktif) R.string.status_penjaga_aktif else R.string.status_penjaga_nonaktif)
+        findViewById<View>(R.id.titik_status).backgroundTintList =
+            ColorStateList.valueOf(getColor(if (aktif) R.color.status_aktif else R.color.aksen))
 
         val notifOk = checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         val bateraiOk = getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(packageName) == true
@@ -71,7 +74,7 @@ class AktivitasUtama : Activity() {
         tampil(R.id.tombol_notifikasi, !notifOk)
         tampil(R.id.tombol_baterai, !bateraiOk)
 
-        findViewById<Button>(R.id.tombol_pin).setText(if (penyimpanan.pin() == null) R.string.tombol_buat_pin else R.string.tombol_pengaturan)
+        findViewById<TextView>(R.id.tombol_pin).setText(if (penyimpanan.pin() == null) R.string.tombol_buat_pin else R.string.tombol_pengaturan)
         tampilkanRingkasan()
     }
 
@@ -83,12 +86,18 @@ class AktivitasUtama : Activity() {
         val penilai = PenilaiJadwal(penyimpanan.jadwal(), zona)
         val hari = mesin.hariEpoch(t)
         val target = penyimpanan.aturan().values.filter { it.target }.sortedBy { label(it.paket).lowercase() }
+        val inflater = LayoutInflater.from(this)
 
         val wadah = findViewById<LinearLayout>(R.id.wadah_hari_ini)
+        val wadahTujuh = findViewById<LinearLayout>(R.id.wadah_tujuh_hari)
         wadah.removeAllViews()
-        val tujuh = StringBuilder()
+        wadahTujuh.removeAllViews()
         if (target.isEmpty()) {
-            wadah.addView(teks(getString(R.string.belum_ada_target)))
+            wadah.addView(TextView(this).apply {
+                setText(R.string.belum_ada_target)
+                setTextColor(getColor(R.color.teks_redup))
+                setPadding(0, dp(14), 0, dp(14))
+            })
         }
         val namaHari = intArrayOf(R.string.hari_1, R.string.hari_2, R.string.hari_3, R.string.hari_4, R.string.hari_5, R.string.hari_6, R.string.hari_7)
         target.forEach { a ->
@@ -99,23 +108,34 @@ class AktivitasUtama : Activity() {
                 a.ikutJadwal && penilai.sedangAktif(t) -> getString(R.string.status_jadwal, jam(penilai.akhirBlokir(t), zona))
                 a.batasSesi && kunci > t -> getString(R.string.status_terkunci, jam(kunci, zona))
                 a.batasSesi && sisa > 0L -> getString(R.string.status_sisa_sesi, ((sisa + konfigurasi.msPerMenit - 1) / konfigurasi.msPerMenit).toInt())
-                else -> null
+                else -> getString(R.string.tanpa_keadaan)
             }
-            val baris = getString(R.string.ringkasan_app, l, penyimpanan.jumlahBuka(hari, a.paket), penyimpanan.jumlahTolak(hari, a.paket))
-            wadah.addView(teks(if (keadaan == null) baris else "$baris\n$keadaan"))
+            val tolak = penyimpanan.jumlahTolak(hari, a.paket)
+            val baris = inflater.inflate(R.layout.baris_ringkasan, wadah, false)
+            baris.findViewById<TextView>(R.id.teks_label).text = l
+            baris.findViewById<TextView>(R.id.teks_buka).text = getString(R.string.jumlah_buka, penyimpanan.jumlahBuka(hari, a.paket))
+            baris.findViewById<TextView>(R.id.teks_keadaan).text = keadaan
+            baris.findViewById<TextView>(R.id.teks_tolak).text = if (tolak > 0) getString(R.string.jumlah_tolak, tolak) else ""
+            wadah.addView(baris)
 
-            tujuh.append(l).append('\n')
-            (6 downTo 0).forEach { mundur ->
-                val h = hari - mundur
-                val nama = getString(namaHari[java.time.LocalDate.ofEpochDay(h).dayOfWeek.value - 1])
-                tujuh.append(nama).append(' ').append(penyimpanan.jumlahBuka(h, a.paket))
-                if (mundur > 0) tujuh.append("  ")
+            val judul = TextView(this).apply {
+                text = l
+                textSize = 13f
+                setPadding(0, dp(if (wadahTujuh.childCount == 0) 14 else 18), 0, dp(8))
             }
-            tujuh.append("\n\n")
+            val grafik = GrafikBatang(this)
+            val hariMundur = (6 downTo 0).map { hari - it }
+            grafik.isi(
+                hariMundur.map { penyimpanan.jumlahBuka(it, a.paket) }.toIntArray(),
+                hariMundur.map { getString(namaHari[LocalDate.ofEpochDay(it).dayOfWeek.value - 1]) },
+            )
+            wadahTujuh.addView(judul)
+            wadahTujuh.addView(grafik)
         }
-        findViewById<TextView>(R.id.teks_tujuh_hari).text = tujuh.toString().trimEnd()
         tampil(R.id.grup_tujuh_hari, target.isNotEmpty())
     }
+
+    private fun dp(n: Int): Int = (n * resources.displayMetrics.density).toInt()
 
     private fun penjagaAktif(): Boolean {
         val diharapkan = ComponentName(this, LayananPenjaga::class.java)
@@ -159,12 +179,6 @@ class AktivitasUtama : Activity() {
 
     private fun tampil(id: Int, ya: Boolean) {
         findViewById<View>(id).visibility = if (ya) View.VISIBLE else View.GONE
-    }
-
-    private fun teks(isi: String): TextView = TextView(this).apply {
-        text = isi
-        textSize = 16f
-        setPadding(0, 8, 0, 8)
     }
 
     private fun label(paket: String): String =

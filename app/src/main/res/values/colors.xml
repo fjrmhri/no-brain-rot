@@ -2,9 +2,18 @@
 <resources>
     <color name="latar_ikon">#FF1B1E24</color>
     <color name="garis_ikon">#FFE8574A</color>
+
+    <color name="latar">#FFF7F6F3</color>
+    <color name="teks">#FF16171A</color>
+    <color name="teks_redup">#FF8A8B8F</color>
+    <color name="garis">#FFE3E1DC</color>
     <color name="aksen">#FFE8574A</color>
     <color name="status_aktif">#FF3FA66B</color>
+    <color name="sakelar_mati">#FFD4D2CC</color>
+    <color name="tekan">#FFE8E6E1</color>
+
     <color name="latar_overlay">#FF101216</color>
     <color name="teks_overlay">#FFF2F2F2</color>
     <color name="teks_overlay_redup">#FFA8ADB5</color>
+    <color name="garis_overlay">#FF2A2D33</color>
 </resources>

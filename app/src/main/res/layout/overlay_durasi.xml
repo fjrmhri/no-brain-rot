@@ -4,38 +4,55 @@
     android:layout_height="match_parent"
     android:background="@color/latar_overlay"
     android:clickable="true"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="32dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/teks_judul"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="@color/teks_overlay"
-        android:textSize="26sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp">
+
+        <TextView
+            android:id="@+id/teks_judul"
+            style="@style/Teks.Overlay.Judul"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical" />
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/wadah_durasi"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:background="@drawable/garis_atas_overlay"
         android:orientation="vertical" />
 
-    <Button
-        android:id="@+id/tombol_tidak_jadi"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/tombol_tidak_jadi" />
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="36dp">
 
-    <TextView
-        android:id="@+id/teks_catatan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:textColor="@color/teks_overlay_redup"
-        android:textSize="14sp" />
+        <TextView
+            android:id="@+id/tombol_tidak_jadi"
+            style="@style/Teks.Overlay.TombolTeks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tombol_tidak_jadi" />
+
+        <TextView
+            android:id="@+id/teks_catatan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:textColor="@color/teks_overlay_redup"
+            android:textSize="13sp" />
+    </LinearLayout>
 </LinearLayout>
