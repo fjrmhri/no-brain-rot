@@ -19,7 +19,7 @@ import com.fjrmhri.nobrainrot.BuildConfig
 import com.fjrmhri.nobrainrot.Catat
 import com.fjrmhri.nobrainrot.R
 import com.fjrmhri.nobrainrot.data.Penyimpanan
-import com.fjrmhri.nobrainrot.layanan.LayananPenjaga
+import com.fjrmhri.nobrainrot.layanan.StatusPenjaga
 import com.fjrmhri.nobrainrot.logika.Kodek
 import com.fjrmhri.nobrainrot.logika.KonfigurasiWaktu
 import com.fjrmhri.nobrainrot.logika.MesinSesi
@@ -137,11 +137,7 @@ class AktivitasUtama : Activity() {
 
     private fun dp(n: Int): Int = (n * resources.displayMetrics.density).toInt()
 
-    private fun penjagaAktif(): Boolean {
-        val diharapkan = ComponentName(this, LayananPenjaga::class.java)
-        val nilai = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
-        return nilai.split(':').any { ComponentName.unflattenFromString(it) == diharapkan }
-    }
+    private fun penjagaAktif(): Boolean = StatusPenjaga.aktif(this)
 
     private fun bukaAutostart() {
         val kandidat = listOf(

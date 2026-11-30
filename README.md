@@ -45,7 +45,7 @@ Tanpa adb: salin APK ke HP lalu instal. Setelah itu buka aplikasi dan ikuti kart
 1. Jaga debugging nirkabel aktif bila ingin memperbarui lewat adb.
 2. Setujui dialog instal di HP bila vivo memintanya.
 3. Buka No Brain Rot, buat PIN sendiri, pilih aplikasi target, atur jadwal.
-4. Izinkan mulai otomatis: Pengaturan > Aplikasi > Akses aplikasi khusus > **Mulai otomatis** > No Brain Rot > Izinkan. Di layar Akses aplikasi khusus yang sama, cek juga **Pengelolaan konsumsi daya di latar belakang**. Tombol "Buka pengaturan Autostart" di aplikasi hanya membuka Info aplikasi karena halaman ini tidak bisa dibuka aplikasi lain.
+4. Agar penjaga tidak dimatikan Vivo (force stop oleh `com.vivo.abe` mencabut izin aksesibilitas): Pengaturan > Aplikasi > Akses aplikasi khusus > **Mulai otomatis** > No Brain Rot > Izinkan, lalu di layar yang sama **Pengelolaan konsumsi daya di latar belakang** > No Brain Rot > **Jangan batasi penggunaan daya di latar belakang**. Tombol "Buka pengaturan Autostart" di aplikasi hanya membuka Info aplikasi karena halaman ini tidak bisa dibuka aplikasi lain.
 5. Opsional: kunci No Brain Rot di Recent apps.
 6. Jika aksesibilitas tidak bisa diaktifkan karena "pengaturan terbatas": Info aplikasi > menu titik tiga > Izinkan pengaturan terbatas.
 
@@ -57,7 +57,7 @@ Tanpa adb: salin APK ke HP lalu instal. Setelah itu buka aplikasi dan ikuti kart
 ## Batasan
 
 - Bisa dilewati dengan mematikan aksesibilitas, force stop, uninstall, hapus data, atau mengubah jam sistem. PIN dan notifikasi hanya mempersulit.
-- Force stop mencabut layanan dari daftar aksesibilitas tanpa notifikasi; aktifkan kembali lewat layar utama.
+- Force stop (termasuk oleh pengelola daya Vivo `com.vivo.abe`) mencabut layanan dari daftar aksesibilitas tanpa notifikasi; aktifkan kembali lewat layar utama. Setelah HP restart atau aplikasi diperbarui, notifikasi muncul bila penjaga tidak aktif.
 - Lupa PIN = hapus data aplikasi (semua aturan ikut terhapus).
 - Split-screen atau jendela mengambang bisa membuat deteksi meleset.
 - Funtouch OS bisa mematikan layanan bila Autostart tidak diizinkan.

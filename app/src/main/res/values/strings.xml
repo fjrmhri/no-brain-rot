@@ -30,7 +30,7 @@
     <string name="tombol_izin_notifikasi">Izinkan notifikasi</string>
     <string name="tombol_abaikan_baterai">Abaikan optimasi baterai</string>
     <string name="tombol_autostart">Buka pengaturan Autostart</string>
-    <string name="petunjuk_autostart">Izinkan mulai otomatis: Pengaturan &gt; Aplikasi &gt; Akses aplikasi khusus &gt; Mulai otomatis &gt; No Brain Rot.</string>
+    <string name="petunjuk_autostart">Agar penjaga tidak dimatikan Vivo: Pengaturan &gt; Aplikasi &gt; Akses aplikasi khusus &gt; Mulai otomatis &gt; No Brain Rot (izinkan), lalu Pengelolaan konsumsi daya di latar belakang &gt; No Brain Rot &gt; Jangan batasi.</string>
     <string name="judul_hari_ini">Hari ini</string>
     <string name="judul_tujuh_hari">Tujuh hari · jumlah buka</string>
     <string name="belum_ada_target">Belum ada aplikasi yang dipilih.</string>
